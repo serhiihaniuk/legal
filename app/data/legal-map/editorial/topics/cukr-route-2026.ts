@@ -1,4 +1,10 @@
 import {
+  cukrArticle42xSource,
+  cukrArticle42xUrl,
+  cukrFilingClarificationSource,
+  cukrFilingClarificationUrl,
+} from "~/data/shared/cukr-filing-protection"
+import {
   defineKnowledgeUnit,
   type KnowledgeUnit,
 } from "~/data/legal-knowledge/contracts"
@@ -34,6 +40,21 @@ export const cukrRouteTopic: KnowledgeUnit<LegalMapTopicBody> =
           {
             reference: { kind: "external", url: specialUrl },
             locator: "Art. 42c–42g",
+          },
+        ],
+      },
+      {
+        id: "article-42x-filing-date",
+        kind: "official-guidance",
+        text: foreignersLaw.text`4 березня 2027 року є межею спеціального правила законності перебування за ${foreignersLaw.external("art. 42x", cukrArticle42xUrl)}, а не кінцевою датою подання заяви CUKR. Після цієї дати подання можливе за умови виконання вимог закону.`,
+        basis: [
+          {
+            reference: { kind: "external", url: cukrArticle42xUrl },
+            locator: "Art. 42x",
+          },
+          {
+            reference: { kind: "external", url: cukrFilingClarificationUrl },
+            locator: "UdSC, 17.12.2026",
           },
         ],
       },
@@ -84,8 +105,10 @@ export const cukrRouteTopic: KnowledgeUnit<LegalMapTopicBody> =
         {
           label: "UdSC: подання CUKR та оплати",
           url: qaUrl,
-          note: "Перевірено 10.09.2026: MOS, підтвердження подання, дві оплати й строк подання. Юридичні наслідки пояснено за законом.",
+          note: "Перевірено 10.09.2026: MOS, підтвердження подання та дві оплати. Юридичні наслідки пояснено за законом.",
         },
+        cukrArticle42xSource,
+        cukrFilingClarificationSource,
         {
           label: "KPA: адреса й оскарження відмови",
           url: kpaUrl,
@@ -139,7 +162,7 @@ export const cukrRouteTopic: KnowledgeUnit<LegalMapTopicBody> =
             id: "filing-and-fees",
             title: "Що означає подати заяву в MOS",
             paragraphs: [
-              foreignersLaw.text`Процедура доступна від 4 травня 2026 року за ${foreignersLaw.external("комунікатом M.P. 2026 poz. 371", commencementUrl)}. На дату перевірки ${foreignersLaw.external("UdSC називає 4 березня 2027 року кінцевою датою подання", qaUrl)}. Ця дата зберігається в ${foreignersLaw.external("art. 42x", specialUrl)}. Продовження загального строку тимчасового захисту саме по собі не змінює цього строку для CUKR.`,
+              foreignersLaw.text`Процедура доступна від 4 травня 2026 року за ${foreignersLaw.external("комунікатом M.P. 2026 poz. 371", commencementUrl)}. ${foreignersLaw.external("UdSC у роз’ясненні від 17 грудня 2026 року", cukrFilingClarificationUrl)} підтвердив: заяву можна подати й після 4 березня 2027 року, якщо виконано вимоги закону. Це не кінцевий строк подання. Дата в ${foreignersLaw.external("art. 42x", cukrArticle42xUrl)} визначає, чи діє спеціальне правило законності перебування під час розгляду. Для заяви, поданої після цієї дати, відповідну підставу перебування потрібно встановлювати окремо.`,
               foreignersLaw.text`${foreignersLaw.external("Art. 42f ust. 1 і 7", specialUrl)} вимагає спеціального електронного подання через MOS. Надісланий поштою роздрукований формуляр, електронний лист або звернення іншим каналом не замінюють його; заяву, подану неналежним способом, залишають без розгляду. Збережена чернетка також ще не є поданою заявою.`,
               documents.text`До ${documents.document("cukr-application", "заяви CUKR")} додають ${documents.document("digital-photo", "цифрове фото")}, ${documents.document("stamp-duty-proof", "підтвердження збору за дозвіл")} та ${documents.document("residence-card-fee-proof", "підтвердження оплати карти")}. Перше підтверджує платіж за надання дозволу, друге за видачу документа. Вони мають різних належних одержувачів; одна загальна сума без правильного призначення не пояснює виконання обох обов'язків.`,
               foreignersLaw.text`${foreignersLaw.external("Офіційна інструкція UdSC", qaUrl)} указує 340 zł збору за дозвіл і 100 zł за карту. Після підписання й відправлення вона передбачає збереження заяви у PDF/XML та UPO, Urzędowe Poświadczenie Odbioru. UPO фіксує прийняття відправлення, а не схвалення CUKR. Збережений комплект дозволяє встановити, що саме й коли надіслано.`,
@@ -152,7 +175,7 @@ export const cukrRouteTopic: KnowledgeUnit<LegalMapTopicBody> =
             paragraphs: [
               foreignersLaw.text`За ${foreignersLaw.external("art. 42i", specialUrl)} подання заяви за основною підставою CUKR припиняє автоматично за законом раніше розпочате й незавершене провадження про дозвіл на тимчасове перебування цієї особи. Це не правило про будь-яку справу члена сім'ї, постійне перебування чи вже виданий дозвіл. Наслідок не відкладається до успішного отримання CUKR.`,
               "Тому CUKR не варто розуміти як другу паралельну заяву, яка залишає робоче провадження запасним. Якщо згодом у CUKR буде відмовлено, попередня справа не відновиться сама. При виборі потрібно знати її фактичний стан на день подання, а не лише мати старий лист із номером справи.",
-              foreignersLaw.text`${foreignersLaw.external("Art. 42x", specialUrl)} передбачає законність перебування охопленої особи після своєчасного належного подання до отримання карти, її анулювання через неотримання або остаточного завершення справи відмовою чи припиненням провадження. Це підстава очікування у визначених законом межах. Вона не означає, що вже виник спеціальний дозвіл або відпала перевірка умов його видачі.`,
+              foreignersLaw.text`${foreignersLaw.external("Art. 42x", cukrArticle42xUrl)} передбачає законність перебування охопленої особи після належного подання до 4 березня 2027 року включно до отримання карти, її анулювання через неотримання або остаточного завершення справи відмовою чи припиненням провадження. Це підстава очікування у визначених законом межах. Вона не означає, що вже виник спеціальний дозвіл або відпала перевірка умов його видачі.`,
               foreignersLaw.text`Справу веде wojewoda за місцем перебування при поданні. ${foreignersLaw.external("Art. 42o ust. 2", specialUrl)} зберігає його компетенцію після переїзду. Водночас ${kpaLaw.article("41", "art. 41 KPA")} вимагає повідомляти нову адресу під час провадження. Зміна житла і передання справи іншому органу не є одним наслідком.`,
               foreignersLaw.text`${foreignersLaw.external("Art. 42l", specialUrl)} встановлює 180 днів на видачу або відмову від належного подання, яке відповідає реєстровим вимогам і підписане. Це строк для органу, а не обов'язкове очікування заявника протягом усіх 180 днів. Він також не є датою початку трирічного строку карти.`,
             ],
