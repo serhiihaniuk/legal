@@ -1,3 +1,9 @@
+import {
+  cukrArticle42xSource,
+  cukrArticle42xUrl,
+  cukrFilingClarificationSource,
+  cukrFilingClarificationUrl,
+} from "~/data/shared/cukr-filing-protection"
 import type {
   CaseGuideCondition,
   CaseGuideDeadline,
@@ -69,11 +75,11 @@ export const cukrDeadlines: CaseGuideDeadline[] = [
   {
     stageId: "filing",
     period: "до 04.03.2027",
-    trigger: "кінцева дата подання за чинними спеціальними правилами",
+    trigger: law.text`часова умова спеціального правила законності перебування за ${law.external("art. 42x", cukrArticle42xUrl)} (включно)`,
     action: "Подати належну заяву через MOS",
     consequence:
-      "Для уповноваженої особи своєчасне подання має спеціальний наслідок законності перебування до визначеного законом завершення. Це не готова карта для подорожі.",
-    law: law.text`${law.external("Art. 42x", source + "#page=33")}; ${law.external("UdSC: строк подання CUKR", "https://www.gov.pl/web/udsc/cukr-QA")}.`,
+      "Належне подання охопленою особою до цієї дати має спеціальний наслідок законності перебування до визначеного законом завершення. Після 04.03.2027 подання можливе за виконання умов закону, але ця спеціальна підстава не виникає. Це не готова карта для подорожі.",
+    law: law.text`${law.external("Art. 42x", cukrArticle42xUrl)}; ${law.external("UdSC: подання після 4 березня 2027 року", cukrFilingClarificationUrl)}.`,
   },
   {
     stageId: "evidence",
@@ -192,6 +198,8 @@ export const cukrSources: CaseGuideSource[] = [
     url: "https://www.gov.pl/web/udsc/cukr-QA",
     note: "10.09.2026 звірено пояснення реєстрових даних, перенесення наявної біометрії, двох оплат, спеціального MOS та отримання. Канал індивідуального повідомлення про готовність у прикладі не визначено.",
   },
+  cukrArticle42xSource,
+  cukrFilingClarificationSource,
   {
     label: "Зміни щодо захисту та підтвердження особи",
     url: "https://eli.gov.pl/eli/DU/2026/203/ogl",
